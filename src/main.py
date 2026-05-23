@@ -9,24 +9,27 @@ def randomGen():
     from random import randint
     num = []
     for i in range(5):
-        num.append(randint(0,100))
+        num.append(randint(-100,100))
+    num.sort()
     print(num)
     return num
 
 def linearGen():
     from random import randint
     num = []
-    digit = randint(0,100)
-    step = randint(0,100)
-    for i in range(5):
-        digit += step
+    #generate a random slope and a random starting point for testing 
+    start = randint(-100,100)
+    slope = randint(-100,100)
+    yIntercept = randint(-100,100)
+    for i in range(-3, 4):
+        #using y = mx + c formula/function to create linear set of numbers
+        digit = slope * (start+i) + yIntercept
         num.append(digit)
     print(num)
     return num
 
 def detectLinear(num):
-    #linear functions has the same step
-    
+    #linear functions has the same step between numbers, aka a constant slope.
     step = num[1] - num[0]
     for i in range(len(num)-1):
         if num[i+1] - num[i] != step:
