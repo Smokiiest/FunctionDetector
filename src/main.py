@@ -2,6 +2,7 @@
 Main block of code, finds if sequence is linear or not
 1. create a random set of numbers following a linear pattern
 2. detect whether the set of numbers is linear or not
+3.
 '''
 
 def randomGen():
